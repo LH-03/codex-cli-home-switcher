@@ -1,0 +1,20 @@
+# Codex CLI Home Switcher
+
+> Windows PowerShell tooling for selecting isolated Codex CLI homes without merging configuration or authentication state.
+
+## Start here
+- [Agent installation gate](AGENT_START_HERE.md): required questions, inspection, confirmation, execution, verification.
+- [English README](README.md): architecture, installation, commands, and related projects.
+- [简体中文说明](README.zh-CN.md): 中文安装与安全边界。
+
+## Human-controlled alternatives
+- [Manual setup](MANUAL_SETUP.md): transparent PowerShell configuration.
+- [手工配置](MANUAL_SETUP.zh-CN.md): 可逐行复制的中文说明。
+
+## Machine-readable and reusable guidance
+- [Agent manifest](agent-manifest.json): choices and safety invariants.
+- [Codex skill](skills/setup-codex-cli-tools/SKILL.md): reusable agent workflow.
+- [Security policy](SECURITY.md): sensitive-data rules.
+
+## Companion project
+- [codex-cli-zh-cn](https://github.com/LH-03/codex-cli-zh-cn): optional Simplified Chinese Codex CLI/TUI and a playbook for other languages.

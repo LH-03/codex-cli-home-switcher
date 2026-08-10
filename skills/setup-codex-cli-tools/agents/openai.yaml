@@ -1,0 +1,4 @@
+interface:
+  display_name: "Set up Codex CLI tools"
+  short_description: "Confirm needs, then install isolated Codex homes safely"
+  default_prompt: "Use $setup-codex-cli-tools to inspect my Codex CLI setup, ask which components I want, and install only after I confirm."

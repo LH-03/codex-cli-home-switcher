@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.idea/
+.vscode/
+test-results/
+dist/
+
+# Never publish local Codex state or credentials.
+.codex/
+.codex-*/
+auth.json
+config.toml
+history.jsonl
+sessions/
+logs/

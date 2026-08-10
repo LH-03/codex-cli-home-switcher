@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "openai": {
+      "home": "%USERPROFILE%\\.codex"
+    },
+    "deepseek": {
+      "home": "%USERPROFILE%\\.codex-deepseek"
+    }
+  }
+}
