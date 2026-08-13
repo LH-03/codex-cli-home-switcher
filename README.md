@@ -49,6 +49,10 @@ codex-openai
 codex-deepseek resume --last
 ```
 
+For the isolated DeepSeek profile, run `codex-deepseek-setup` once to store your API key without printing it. Then start `codex-deepseek` or `codex-zh-deepseek` and use Codex's native `/model` picker to switch between DeepSeek V4 Flash and Pro. This avoids re-running a numeric provider setup menu just to change models.
+
+`codex-home doctor` also verifies that an installed `codex-zh` has its Windows sandbox, code-mode, and `rg` support files. An incomplete Chinese ZIP is reported as a failure instead of being treated as usable.
+
 If `codex-zh` is installed, the same homes can be used with:
 
 ```powershell

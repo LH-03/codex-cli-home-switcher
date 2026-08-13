@@ -1,7 +1,7 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$script:SwitcherVersion = "1.0.0"
+$script:SwitcherVersion = "1.1.0"
 $script:InvocationExitCode = 0
 
 function Show-Usage {
@@ -197,6 +197,37 @@ function Invoke-Doctor {
     }
     else {
         Write-Host "[OK] codex-zh: $($localizedCommand.Source)"
+        $localizedPath = [string]$localizedCommand.Source
+        $localizedDirectory = if ([System.IO.Path]::IsPathRooted($localizedPath)) {
+            Split-Path -Parent $localizedPath
+        }
+        else {
+            $null
+        }
+        if ([string]::IsNullOrWhiteSpace($localizedDirectory)) {
+            Write-Host "[MISSING] codex-zh support files: command location cannot be resolved"
+            $hasFailure = $true
+        }
+        else {
+            $requiredLocalizedSupportFiles = @(
+                "codex-resources\codex-command-runner.exe",
+                "codex-resources\codex-windows-sandbox-setup.exe",
+                "codex-code-mode-host.exe",
+                "codex-path\rg.exe"
+            )
+            $missingLocalizedSupportFiles = @(
+                $requiredLocalizedSupportFiles | Where-Object {
+                    -not (Test-Path -LiteralPath (Join-Path $localizedDirectory $_) -PathType Leaf)
+                }
+            )
+            if ($missingLocalizedSupportFiles.Count -gt 0) {
+                Write-Host "[MISSING] codex-zh support files: $($missingLocalizedSupportFiles -join ', ')"
+                $hasFailure = $true
+            }
+            else {
+                Write-Host "[OK] codex-zh support files: complete"
+            }
+        }
     }
 
     if ($hasFailure) {

@@ -56,6 +56,10 @@ codex-zh-openai
 codex-zh-deepseek resume --last
 ```
 
+隔离的 DeepSeek 配置只需首次运行一次 `codex-deepseek-setup`：它会以不回显的方式保存 API Key。随后启动 `codex-deepseek` 或 `codex-zh-deepseek`，直接在 Codex 内使用原生 `/model` 选择 DeepSeek V4 Flash 或 Pro，不必为了切模型反复运行数字菜单。
+
+`codex-home doctor` 也会检查 `codex-zh` 的 Windows sandbox、code-mode 和 `rg` 支持文件；遇到只有中文 EXE、缺少资源的 ZIP 时会明确报错，不会误报可用。
+
 默认配置在 `%LOCALAPPDATA%\codex-cli-home-switcher\profiles.json`。示例见 [src/profiles.example.json](src/profiles.example.json)。
 
 ## 保留手工配置

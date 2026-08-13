@@ -28,8 +28,10 @@ $sourceDir = Join-Path $repoRoot "src"
 $required = @(
     "codex-home.ps1",
     "codex-home.cmd",
+    "Initialize-DeepSeekKey.ps1",
     "shims\codex-openai.cmd",
     "shims\codex-deepseek.cmd",
+    "shims\codex-deepseek-setup.cmd",
     "shims\codex-zh-openai.cmd",
     "shims\codex-zh-deepseek.cmd"
 )
@@ -47,7 +49,9 @@ if ($PSCmdlet.ShouldProcess($InstallDir, "Install Codex CLI Home Switcher comman
     Copy-Item -LiteralPath (Join-Path $sourceDir "shims\codex-openai.cmd") -Destination $InstallDir -Force
     Copy-Item -LiteralPath (Join-Path $sourceDir "shims\codex-zh-openai.cmd") -Destination $InstallDir -Force
     if ($IncludeDeepSeek) {
+        Copy-Item -LiteralPath (Join-Path $sourceDir "Initialize-DeepSeekKey.ps1") -Destination $InstallDir -Force
         Copy-Item -LiteralPath (Join-Path $sourceDir "shims\codex-deepseek.cmd") -Destination $InstallDir -Force
+        Copy-Item -LiteralPath (Join-Path $sourceDir "shims\codex-deepseek-setup.cmd") -Destination $InstallDir -Force
         Copy-Item -LiteralPath (Join-Path $sourceDir "shims\codex-zh-deepseek.cmd") -Destination $InstallDir -Force
     }
 }
